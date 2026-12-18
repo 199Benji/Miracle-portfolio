@@ -1,22 +1,21 @@
 import { useState, useEffect } from 'react';
+import { portfolioData } from '../data/portfolioData';
 import { client, urlFor } from '../sanityClient';
 
 function Hero() {
-  const [hero, setHero] = useState(null);
+  const [hero, setHero] = useState(portfolioData.hero);
 
   useEffect(() => {
     client.fetch('*[_type == "portfolio"][0]').then((doc) => {
       if (!doc) return;
       setHero({
         ...doc,
-        // Transform Sanity references into plain URLs so the JSX below stays identical
-        profileImage: doc.profileImage ? urlFor(doc.profileImage).url() : null,
-        cvLink: doc.cvFile?.asset ? urlFor(doc.cvFile).url() : null,
+        profileImage: doc.profileImage ? urlFor(doc.profileImage).url() : portfolioData.hero.profileImage,
+        cvLink: doc.cvFile?.asset ? urlFor(doc.cvFile).url() : portfolioData.hero.cvLink,
       });
     });
   }, []);
 
-  if (!hero) return <div className="min-h-screen flex items-center justify-center text-accent">Loading...</div>;
 
   return (
     <section id="home" className="min-h-screen flex items-center justify-center px-6 md:px-12 py-20">
